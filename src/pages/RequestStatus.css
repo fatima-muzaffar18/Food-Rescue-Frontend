@@ -1,0 +1,152 @@
+
+.request-status-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.status-overview-card {
+  background: #ffffff;
+  border: 1px solid #e5ece6;
+  border-radius: 15px;
+  padding: 28px;
+  margin-top: 28px;
+  box-shadow: 0 4px 15px rgba(25, 61, 47, 0.04);
+}
+
+.status-overview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.status-overview-header h2 {
+  color: #234b37;
+  font-size: 21px;
+  margin-top: 9px;
+}
+
+.status-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.status-information div {
+  background: #f8faf8;
+  border: 1px solid #edf1ed;
+  border-radius: 9px;
+  padding: 16px;
+}
+
+.status-information span {
+  display: block;
+  color: #84918a;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.status-information strong {
+  color: #294d39;
+  font-size: 13px;
+}
+
+.tracking-section {
+  padding-top: 25px;
+}
+
+.tracking-section h3 {
+  color: #234b37;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.tracking-step {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.tracking-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #edf1ed;
+  color: #84918a;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tracking-step.completed .tracking-icon {
+  background: #dff2e5;
+  color: #278452;
+}
+
+.tracking-step strong {
+  display: block;
+  color: #294d39;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.tracking-step p {
+  color: #84918a;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.tracking-line {
+  width: 2px;
+  height: 27px;
+  background: #dce8df;
+  margin: 5px 0 5px 18px;
+}
+
+.pickup-status-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f7f1;
+  border: 1px solid #dcebdd;
+  border-radius: 9px;
+  padding: 17px;
+  margin-top: 30px;
+}
+
+.pickup-status-box span {
+  color: #718078;
+  font-size: 12px;
+}
+
+.pickup-status-box strong {
+  color: #b47a1f;
+  font-size: 12px;
+  background: #fff4df;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+  .status-overview-card {
+    padding: 18px;
+  }
+
+  .status-information {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .pickup-status-box {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+}
