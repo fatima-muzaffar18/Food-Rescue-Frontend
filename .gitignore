@@ -7,10 +7,19 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies
+node_modules/
+dist/
+dist-ssr/
 *.local
+
+# Environment variables
+.env
+.env.*
+src/.env
+
+# Uploaded files
+uploads/
 
 # Editor directories and files
 .vscode/*
@@ -22,7 +31,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-# Environment variables
-.env
-.env.*
-src/.env
