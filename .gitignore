@@ -1,15 +1,13 @@
-# Build files
+
+node_modules/
+.env
+uploads/*
+!uploads/.gitkeep
+
 dist/
 dist-ssr/
 *.local
 
-# Environment variables
-.env
-
-# Dependencies
-node_modules/
-
-# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea/
