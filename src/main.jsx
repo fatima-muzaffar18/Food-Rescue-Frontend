@@ -1,3 +1,4 @@
+
 // Import React StrictMode
 import React from "react";
 
@@ -9,7 +10,7 @@ import { Provider } from "react-redux";
 import { store } from "./app/store";
 
 // Import main App component
-import App from "./App";
+import App from "./App.jsx";
 
 // Import global CSS files
 import "./styles/global.css";

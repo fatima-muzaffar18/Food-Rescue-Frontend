@@ -37,6 +37,13 @@ import DonationHistory from "./pages/DonationHistory";
 // Arfa's Food Requests page
 import FoodRequests from "./pages/FoodRequests";
 
+// Faiqa's Request Management pages
+import Dashboard from "./pages/Dashboard";
+import ReceivedRequests from "./pages/ReceivedRequests";
+import RequestDetails from "./pages/RequestDetails";
+import RequestStatus from "./pages/RequestStatus";
+import PickupConfirmation from "./pages/PickupConfirmation";
+
 function App() {
   return (
     <BrowserRouter>
@@ -44,7 +51,7 @@ function App() {
 
       <div className="app-container">
 
-        {/* Sidebar navigation */}
+        {/* Main sidebar navigation */}
         <aside className="sidebar">
           <div className="logo">
             <span>🥗</span>
@@ -55,7 +62,7 @@ function App() {
 
           <nav className="sidebar-nav">
             <NavLink to="/" end>
-              Dashboard
+              Donor Dashboard
             </NavLink>
 
             <NavLink to="/add-donation">
@@ -73,27 +80,44 @@ function App() {
             <NavLink to="/food-requests">
               Food Requests
             </NavLink>
+
+            <NavLink to="/request-dashboard">
+              Request Dashboard
+            </NavLink>
+
+            <NavLink to="/received-requests">
+              Received Requests
+            </NavLink>
+
+            <NavLink to="/request-status">
+              Request Status
+            </NavLink>
+
+            <NavLink to="/pickup-confirmation">
+              Pickup Confirmation
+            </NavLink>
           </nav>
 
           <div className="sidebar-bottom">
-            <p>Donor Panel</p>
+            <p>Food Rescue Panel</p>
             <small>Food Rescue Project</small>
           </div>
         </aside>
 
         {/* Main content */}
         <main className="main-content">
+
           <header className="top-header">
             <div>
-              <h3>Donor Dashboard</h3>
-              <p>Manage your food donations</p>
+              <h3>Food Rescue Dashboard</h3>
+              <p>Manage food donations and requests</p>
             </div>
 
             <div className="profile">
               <span>👤</span>
               <div>
-                <strong>Donor</strong>
-                <small>Food Contributor</small>
+                <strong>User</strong>
+                <small>Food Rescue Member</small>
               </div>
             </div>
           </header>
@@ -129,6 +153,13 @@ function App() {
 
               {/* Arfa's Food Requests route */}
               <Route path="/food-requests" element={<FoodRequests />} />
+
+              {/* Faiqa's Request Management routes */}
+              <Route path="/request-dashboard" element={<Dashboard />} />
+              <Route path="/received-requests" element={<ReceivedRequests />} />
+              <Route path="/request-details" element={<RequestDetails />} />
+              <Route path="/request-status" element={<RequestStatus />} />
+              <Route path="/pickup-confirmation" element={<PickupConfirmation />} />
 
             </Routes>
           </section>

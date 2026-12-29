@@ -1,3 +1,7 @@
+
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 /* Apply consistent box sizing to all elements */
 * {
     box-sizing: border-box;
@@ -5,20 +9,33 @@
     padding: 0;
 }
 
-/* Set the default page styling */
+/* Set default page styling */
 html {
     min-width: 320px;
     scroll-behavior: smooth;
 }
 
 /* Set global font and colors */
+:root {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    color: #20352b;
+    background: #f5f8f5;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Set body styling */
 body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
     font-family: "Inter", "Segoe UI", Arial, sans-serif;
     background-color: #f5f8f5;
     color: #20352b;
 }
 
-/* Ensure the React application fills the page */
+/* Ensure React application fills the page */
 #root {
     width: 100%;
     min-height: 100vh;
