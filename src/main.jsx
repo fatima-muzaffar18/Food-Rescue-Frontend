@@ -1,3 +1,4 @@
+
 // Import React StrictMode
 import React from "react";
 
@@ -8,7 +9,7 @@ import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
 import { store } from "./app/store";
 
-// Import main App component
+// Import App component
 import App from "./App";
 
 // Import global CSS
@@ -18,11 +19,8 @@ import "./index.css";
 // Render the application
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
-
-        {/* Provide Redux store to the complete application */}
         <Provider store={store}>
             <App />
         </Provider>
-
     </React.StrictMode>
 );
