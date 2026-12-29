@@ -11,18 +11,16 @@ import { store } from "./app/store";
 // Import main App component
 import App from "./App";
 
-// Import global CSS
+// Import global CSS files
 import "./styles/global.css";
 import "./index.css";
 
 // Render the application
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
-
         {/* Provide Redux store to the complete application */}
         <Provider store={store}>
             <App />
         </Provider>
-
     </React.StrictMode>
 );

@@ -1,8 +1,9 @@
+
 import {
-    BrowserRouter,
-    Routes,
-    Route,
-    NavLink
+  BrowserRouter,
+  Routes,
+  Route,
+  NavLink
 } from "react-router-dom";
 
 // CSS files
@@ -33,124 +34,110 @@ import EditDonation from "./pages/EditDonation";
 import DonationDetails from "./pages/DonationDetails";
 import DonationHistory from "./pages/DonationHistory";
 
+// Arfa's Food Requests page
+import FoodRequests from "./pages/FoodRequests";
+
 function App() {
-    return (
-        <BrowserRouter>
+  return (
+    <BrowserRouter>
+      <Navbar />
 
-            <Navbar />
+      <div className="app-container">
 
-            <div className="app-container">
+        {/* Sidebar navigation */}
+        <aside className="sidebar">
+          <div className="logo">
+            <span>🥗</span>
+            <h2>Food Rescue</h2>
+          </div>
 
-                {/* Sidebar navigation */}
-                <aside className="sidebar">
+          <p className="menu-heading">MAIN MENU</p>
 
-                    <div className="logo">
-                        <span>🥗</span>
-                        <h2>Food Rescue</h2>
-                    </div>
+          <nav className="sidebar-nav">
+            <NavLink to="/" end>
+              Dashboard
+            </NavLink>
 
-                    <p className="menu-heading">MAIN MENU</p>
+            <NavLink to="/add-donation">
+              Add Donation
+            </NavLink>
 
-                    <nav className="sidebar-nav">
+            <NavLink to="/my-donations">
+              My Donations
+            </NavLink>
 
-                        <NavLink to="/" end>
-                            Dashboard
-                        </NavLink>
+            <NavLink to="/donation-history">
+              Donation History
+            </NavLink>
 
-                        <NavLink to="/add-donation">
-                            Add Donation
-                        </NavLink>
+            <NavLink to="/food-requests">
+              Food Requests
+            </NavLink>
+          </nav>
 
-                        <NavLink to="/my-donations">
-                            My Donations
-                        </NavLink>
+          <div className="sidebar-bottom">
+            <p>Donor Panel</p>
+            <small>Food Rescue Project</small>
+          </div>
+        </aside>
 
-                        <NavLink to="/donation-history">
-                            Donation History
-                        </NavLink>
-
-                    </nav>
-
-                    <div className="sidebar-bottom">
-                        <p>Donor Panel</p>
-                        <small>Food Rescue Project</small>
-                    </div>
-
-                </aside>
-
-                {/* Main content */}
-                <main className="main-content">
-
-                    <header className="top-header">
-
-                        <div>
-                            <h3>Donor Dashboard</h3>
-                            <p>Manage your food donations</p>
-                        </div>
-
-                        <div className="profile">
-                            <span>👤</span>
-                            <div>
-                                <strong>Donor</strong>
-                                <small>Food Contributor</small>
-                            </div>
-                        </div>
-
-                    </header>
-
-                    <section className="page-content">
-
-                        <Routes>
-
-                            {/* Authentication routes */}
-                            <Route path="/" element={<DonorDashboard />} />
-
-                            <Route path="/home" element={<Home />} />
-
-                            <Route path="/signup" element={<Signup />} />
-
-                            <Route path="/verify-signup" element={<VerifySignup />} />
-
-                            <Route path="/login" element={<Login />} />
-
-                            <Route path="/forgot-password" element={<ForgotPassword />} />
-
-                            <Route path="/verify-reset-otp" element={<VerifyResetOTP />} />
-
-                            <Route path="/reset-password" element={<ResetPassword />} />
-
-                            <Route
-                                path="/profile"
-                                element={
-                                    <ProtectedRoute>
-                                        <Profile />
-                                    </ProtectedRoute>
-                                }
-                            />
-
-                            {/* Donor Module routes */}
-                            <Route path="/add-donation" element={<AddDonation />} />
-
-                            <Route path="/my-donations" element={<MyDonations />} />
-
-                            <Route path="/edit-donation/:id" element={<EditDonation />} />
-
-                            <Route path="/donation-details/:id" element={<DonationDetails />} />
-
-                            <Route path="/donation-history" element={<DonationHistory />} />
-
-                        </Routes>
-
-                    </section>
-
-                </main>
-
+        {/* Main content */}
+        <main className="main-content">
+          <header className="top-header">
+            <div>
+              <h3>Donor Dashboard</h3>
+              <p>Manage your food donations</p>
             </div>
 
-            <Footer />
+            <div className="profile">
+              <span>👤</span>
+              <div>
+                <strong>Donor</strong>
+                <small>Food Contributor</small>
+              </div>
+            </div>
+          </header>
 
-        </BrowserRouter>
-    );
+          <section className="page-content">
+            <Routes>
+
+              {/* Authentication routes */}
+              <Route path="/" element={<DonorDashboard />} />
+              <Route path="/home" element={<Home />} />
+              <Route path="/signup" element={<Signup />} />
+              <Route path="/verify-signup" element={<VerifySignup />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/verify-reset-otp" element={<VerifyResetOTP />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <Profile />
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* Donor Module routes */}
+              <Route path="/add-donation" element={<AddDonation />} />
+              <Route path="/my-donations" element={<MyDonations />} />
+              <Route path="/edit-donation/:id" element={<EditDonation />} />
+              <Route path="/donation-details/:id" element={<DonationDetails />} />
+              <Route path="/donation-history" element={<DonationHistory />} />
+
+              {/* Arfa's Food Requests route */}
+              <Route path="/food-requests" element={<FoodRequests />} />
+
+            </Routes>
+          </section>
+        </main>
+      </div>
+
+      <Footer />
+    </BrowserRouter>
+  );
 }
 
 export default App;
